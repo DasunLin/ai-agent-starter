@@ -92,7 +92,7 @@ ChatGPT 把 `/` 換成 `$`，例如 `$relay`。都沒反應時，先看是不是
 ## 想知道裝了什麼
 | 內容 | Claude | ChatGPT／Codex |
 |---|---|---|
-| 設定檔（它是誰、你是誰、能做到哪、怎麼做事） | `~/.claude/CLAUDE.md` | `~/.codex/AGENTS.md` |
+| 設定檔（它是誰、你是誰、能做到哪、去哪裡找、怎麼做事） | `~/.claude/CLAUDE.md` | `~/.codex/AGENTS.md` |
 | 四個技能：agent-setup、relay、retro、make | `~/.claude/skills/` | `~/.agents/skills/` |
 
 進度存在 `~/agent-notes/`，做出來的東西在 `~/agent-projects/`（`~` 是你電腦的個人資料夾）。
