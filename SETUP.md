@@ -32,8 +32,6 @@
 先下載到一個新的暫存資料夾，**還不要**放進使用者的設定位置：
 - `https://raw.githubusercontent.com/DasunLin/ai-agent-starter/main/payload/L0.md`
 - `https://raw.githubusercontent.com/DasunLin/ai-agent-starter/main/payload/skills/agent-setup/SKILL.md`
-- `https://raw.githubusercontent.com/DasunLin/ai-agent-starter/main/payload/skills/relay/SKILL.md`
-- `https://raw.githubusercontent.com/DasunLin/ai-agent-starter/main/payload/skills/retro/SKILL.md`
 - `https://raw.githubusercontent.com/DasunLin/ai-agent-starter/main/payload/skills/make/SKILL.md`
 
 ## 步驟 2 — 佔位符替換（**在暫存資料夾裡做完，漏掉的話使用者會看到亂碼般的 `{{...}}`**）
@@ -47,8 +45,8 @@
 | `{{SKILLS}}` | `~/.claude/skills/` | `~/.agents/skills/` |
 | `{{CMD}}` | `/` | `$` |
 | `{{CMDHINT}}` | 打 `/` 看所有指令； | 也可以從側欄的 Skills 找； |
-| `{{YOLO}}` | 權限可以在**輸入框下面**的權限選單換。剛開始建議選「Manual」，我改檔案前都會跳視窗讓你看。熟了、嫌太常被問，再換「Accept edits」：目前資料夾裡的改檔、搬檔、刪檔都不再跳視窗，只剩我在對話裡先問你。 | 哪些動作要你按允許，看**輸入框下面**的權限選單。維持預設的「Approve for me」就好，不要為了省事開「Full access」。 |
-| `{{MEMORY_HINT}}` | Claude 會自己記一些你的偏好，這功能預設就開著。它跟著資料夾走，所以平常固定從同一個資料夾開對話最好。 | 想讓我慢慢記住你的偏好，可以到 Settings > Personalization 打開「Enable Codex memories」。不開也能用，進度靠「收工、開工」接。 |
+| `{{YOLO}}` | 權限可以在**輸入框下面**的權限選單換。剛開始建議選「Manual」，我改檔案前都會跳視窗讓你看。熟了、嫌太常被問，再換「Accept edits」：目前資料夾裡的改檔、搬檔、刪檔都不再跳視窗，只剩我在對話裡先問你。不管哪一種，我存進度時都可能跳視窗，按允許就好。 | 哪些動作要你按允許，看**輸入框下面**的權限選單。維持預設的「Approve for me」就好，不要為了省事開「Full access」。 |
+| `{{MEMORY_HINT}}` | Claude 會自己記一些你的偏好，這功能預設就開著。它跟著資料夾走，所以平常固定從同一個資料夾開對話最好。 | 想讓我慢慢記住你的偏好，可以到 Settings > Personalization 打開「Enable Codex memories」。不開也能用，做到哪我會自己記在交接單。 |
 
 ⚠️ **Claude Code 專用提醒：**桌面 App 的模式是 `Manual` / `Accept edits` / `Plan` / `Auto`，`Shift+Tab` 在桌面 App **不能**切模式，不要教他按。安裝時不要叫使用者選 `Auto`（原因見步驟 3）。
 
@@ -77,16 +75,17 @@
   寫入前把「會留下什麼、會改什麼」給他看，他說好才寫。
 - Codex 若有 `~/.codex/AGENTS.override.md`：它會蓋過 `AGENTS.md`。不要動它，但要告訴使用者「新設定目前不會生效」和原因。
 
-**3. 四個技能**放到 `{{SKILLS}}<名字>/SKILL.md`：`agent-setup`、`relay`、`retro`、`make`。
+**3. 兩個技能**放到 `{{SKILLS}}<名字>/SKILL.md`：`agent-setup`、`make`。
 - 沒有同名的 → 直接放。
 - 有同名、內容不同 → 先備份。看得出是舊版 starter、而且沒有他自己加的東西，才換新版；**他改過、是別的東西，或你認不出來 → 給他看差在哪，問他要留哪個**，不要直接換。
-- 只動這四個名字，其他技能一律不碰。
-- Codex：舊版 starter 曾把 `agent-setup`、`relay`、`retro` 裝在 `~/.codex/skills/`。確認是本 starter 的才移到備份資料夾，不然會出現兩份；他改過或認不出來的先問。
-- 舊版留下的 `{{CONFIG}}agent-memory/` 不要刪、不要改。
+- **清掉舊版留下的**，不然新舊兩套會同時生效。看這兩個地方：`{{SKILLS}}`，Codex 再加 `~/.codex/skills/`（舊版裝在那裡）。要清的是：`relay`、`retro`、三個 `.bak`（`relay.bak`、`retro.bak`、`agent-setup.bak`），以及 `~/.codex/skills/` 裡的 `agent-setup`。看得出是本 starter 的、他也沒改過 → 移到備份資料夾，並告訴他「開工、收工不用再喊了，我會自己存進度」；他改過或認不出來的先問。
+- 除了上面這些，其他技能一律不碰。
+- 舊版留下的 `{{CONFIG}}agent-memory/` 不要刪、不要改；在設定檔「我去哪裡找」加一行：「更早的筆記：`{{CONFIG}}agent-memory/`，可能過時」。
 
 **4. 驗證**（都過了才能說裝好了）：
-- 逐一確認這 5 個檔都在正確位置：`{{CONFIG}}{{L0}}`，以及 `{{SKILLS}}` 底下 `agent-setup`、`relay`、`retro`、`make` 的 `SKILL.md`。
-- 只在這 5 個檔的 starter 內容裡找 `{{`，**必須找不到**（他自己寫的規則不算）。不要對整個設定資料夾搜尋，runtime 自己的快取本來就有 `{{`。
+- 逐一確認這 3 個檔都在正確位置：`{{CONFIG}}{{L0}}`，以及 `{{SKILLS}}` 底下 `agent-setup`、`make` 的 `SKILL.md`。
+- 只在這 3 個檔的 starter 內容裡找 `{{`，**必須找不到**（他自己寫的規則不算）。不要對整個設定資料夾搜尋，runtime 自己的快取本來就有 `{{`。
+- 確認上面要清的舊版都移走了（他說要留的除外）。
 - 有哪一項保留舊版、沒寫進去，或被 `AGENTS.override.md` 蓋住，要逐項講出來，不能只說「裝好了」。
 - 有搬舊內容的話，拿備份逐項對一次，確認他填過的、自己加的都還在。
 
