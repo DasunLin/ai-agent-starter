@@ -9,7 +9,10 @@
 ## 怎麼用：把這段話貼給你的 agent
 
 ```
-請在我的電腦上裝好我的個人 AI agent。用 curl（Windows 用 curl.exe）抓 https://raw.githubusercontent.com/DasunLin/ai-agent-starter/main/SETUP.md 的原始內容，不要用會摘要的方式，然後完全照著它做。用繁體中文一步一步來，要我按什麼、選什麼，先講清楚。
+請在我的電腦上裝好我的個人 AI agent。裝好後它會認得我、知道哪些事要先問過我；會自己記住做到哪，開新對話也接得上；還能陪我把想法一步步做成真的能用的東西，像是小工具、簡報、報告或網頁。
+
+安裝方法：用 curl（Windows 用 curl.exe）抓 https://raw.githubusercontent.com/DasunLin/ai-agent-starter/main/SETUP.md 的原始內容，不要用會摘要的方式，然後完全照著它做。用繁體中文一步一步來，要我按什麼、選什麼，先講清楚。
+
 如果你在這裡不能在我的電腦上執行指令，就先不要裝，也不要只給我一份教學，直接告訴我改到哪裡貼同一段話：Claude 桌面 App 的「Code」分頁，或 ChatGPT 桌面 App 的「Codex」分頁，開新對話，有 Local 可選就選 Local。
 ```
 
