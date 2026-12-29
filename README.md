@@ -1,6 +1,6 @@
-# AI Agent 新手 Starter（Claude 或 ChatGPT 都能用）
+# 個人 AI Agent（Claude 或 ChatGPT 都能用）
 
-給只用過網頁版 AI 的人：貼一句話，就有一個認識你、接得上進度、還能帶你把想法做成成品的 AI 夥伴。
+貼一段話，就有一個認識你、接得上進度、還能帶你把想法做成成品的 AI 夥伴。
 
 > **跟網頁 AI 最大的差別**：網頁 AI 只在對話裡生成內容，你還得自己複製貼上。agent 只要你允許，能**自己上網找資料抓回來、直接產生 Excel／Word／PDF、修改你電腦裡的檔案**。
 >
@@ -9,7 +9,7 @@
 ## 怎麼用：把這段話貼給你的 agent
 
 ```
-請在我的電腦上幫我裝好 AI agent 新手包。用 curl（Windows 用 curl.exe）抓 https://raw.githubusercontent.com/DasunLin/ai-agent-starter/main/SETUP.md 的原始內容，不要用會摘要的方式，然後完全照著它做。我是新手，請用繁體中文一步步帶我，要我按什麼、選什麼都先講清楚。
+請在我的電腦上裝好我的個人 AI agent。用 curl（Windows 用 curl.exe）抓 https://raw.githubusercontent.com/DasunLin/ai-agent-starter/main/SETUP.md 的原始內容，不要用會摘要的方式，然後完全照著它做。用繁體中文一步一步來，要我按什麼、選什麼，先講清楚。
 如果你在這裡不能在我的電腦上執行指令，就先不要裝，也不要只給我一份教學，直接告訴我改到哪裡貼同一段話：Claude 桌面 App 的「Code」分頁，或 ChatGPT 桌面 App 的「Codex」分頁，開新對話，有 Local 可選就選 Local。
 ```
 
@@ -18,7 +18,7 @@
 它會帶你走三步：
 1. **安裝**：先說要做什麼，你說好才裝。中間會跳出視窗問你要不要允許，它會先告訴你按哪個。看到它說「檔案都放好了」才算裝完。
 2. **開一個新對話，說「設定我的 agent」**：它會問你的名字、在忙什麼、想要什麼樣的夥伴、哪些事要先問過你，再用一件**你本來要自己做的真事**試一次。
-3. **畢業演練**：事情做到一半 → 開一個新對話 → 說「繼續剛剛的」，親眼看到它接著做下去。這一步自己試過，才會真的開始用。
+3. **試一次接續**：事情做到一半 → 開一個新對話 → 說「繼續剛剛的」，親眼看到它接著做下去。這一步自己試過，才會真的開始用。
 
 ## 還沒有 App，或它說這裡不能裝
 
@@ -27,7 +27,7 @@
 | **Claude** 付費方案（免費版不能用） | <https://claude.com/download> | **Code** 分頁 → New session |
 | **ChatGPT**（建議 Plus 以上；免費版能用的模型和額度較少） | <https://chatgpt.com/download> 桌面 App | **Codex** 分頁 → 新對話 |
 
-分頁名稱看起來像給工程師用的，沒有點錯。**以後也都從這個分頁開對話**，一般聊天分頁、網頁和手機讀不到這份設定。可以選 Local 或 Cloud 時，選 **Local**；要你選資料夾時，用它預設的就好。全程不用碰終端機。
+分頁名稱看起來跟寫程式有關，沒有點錯。**以後也都從這個分頁開對話**，一般聊天分頁、網頁和手機讀不到這份設定。可以選 Local 或 Cloud 時，選 **Local**；要你選資料夾時，用它預設的就好。全程不用碰終端機。
 
 > 🪟 **Windows ＋ Claude**：先把 App 更新到最新版。選資料夾後若跳出「Git is required」，安裝 [Git for Windows](https://git-scm.com/downloads/win)（一路按下一步），然後重新開機再打開 Claude。不用註冊任何帳號。
 >
@@ -50,7 +50,7 @@
 
 檔案直接拖進對話，或告訴它放在哪。檔案存在你的電腦，但內容會送給 AI 服務處理，公司規定不能外流的先不要給。
 
-做東西時它會帶你走六步，不用懂程式：
+做東西時它會帶你走六步：
 1. **問清楚**：給誰用、為什麼要做、做好長什麼樣、你用的時候要做哪些動作，複述到你說「對」。
 2. **看別人怎麼做**：有能直接用的現成東西就告訴你，用不用由你選。
 3. **做最小的一版**：先做通最關鍵的一小塊給你看，方向對了再做完其餘的。只用副本，不動你的原檔。
@@ -86,4 +86,4 @@ ChatGPT 把 `/` 換成 `$`，例如 `$make`。都沒反應時，先看是不是�
 
 進度存在 `~/agent-notes/`，做出來的東西在 `~/agent-projects/`（`~` 是你電腦的個人資料夾）。
 
-會寫程式的人，建議直接用 [superpowers](https://github.com/obra/superpowers) 或 [mattpocock/skills](https://github.com/mattpocock/skills)，這裡的六步是給不寫程式的人的精簡版。
+主要在寫程式的話，建議直接用 [superpowers](https://github.com/obra/superpowers) 或 [mattpocock/skills](https://github.com/mattpocock/skills)，這裡的六步是不限類型的精簡版。
