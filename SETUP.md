@@ -18,7 +18,7 @@
 | **Codex**（ChatGPT 桌面 App 的 Codex 分頁 / codex CLI） | `~/.codex/` | `AGENTS.md` | `$` |
 
 兩者都是**使用者層**：不管之後從哪個資料夾開新對話都會自動載入，使用者永遠不用「選資料夾」。
-（Windows：`~` 即 `C:\Users\<你的名字>`；優先用 Git Bash 跑指令。）
+（Windows：`~` 即 `C:\Users\<你的名字>`；有 Git Bash 就優先用。沒有就用 PowerShell，並注意：下載要打 `curl.exe`，因為 PowerShell 的 `curl` 可能是另一個指令的別名；後面的 `ls -R`、`grep` 改用等效的 PowerShell 指令。**不要為了這個叫使用者裝 Git。**）
 
 無法確定自己是哪一個 → **停下來問使用者他是用 Claude 還是 ChatGPT**，不要兩邊都裝。
 
@@ -45,20 +45,20 @@ payload 是 runtime 中立的，裡面有佔位符。依步驟 0 選定的那一
 | `{{L0}}` | `CLAUDE.md` | `AGENTS.md` |
 | `{{CMD}}` | `/` | `$` |
 | `{{CMDHINT}}` | 打 `/` 看所有指令； | 打 `/skills` 看所有可用技能； |
-| `{{YOLO}}` | 想用得更順、不被每次詢問打斷，看畫面**左下角**的權限按鈕（或按 `Shift+Tab` 切換），選『Accept Edits』。 | 想用得更順、不被每次詢問打斷，打 `/permissions` 把核准模式調寬鬆。 |
+| `{{YOLO}}` | 想用得更順、不被每次詢問打斷，看**輸入框下面**的權限模式選單，選『Accept edits』。 | 想用得更順、不被每次詢問打斷，打 `/permissions` 把核准模式調寬鬆。 |
 
-⚠️ **Claude Code 專用提醒：模式名稱要寫對。**目前可選的是 `Manual` / `Accept Edits` / `Auto`，**沒有「Auto-accept」這個東西**。不要叫使用者選 `Auto`（原因見步驟 3 的權限警告）。
+⚠️ **Claude Code 專用提醒：模式名稱要寫對。**桌面 App 可選的是 `Manual` / `Accept edits` / `Plan` / `Auto`。桌面 App 裡 `Shift+Tab` **不能**切模式，不要教他按。不要叫使用者選 `Auto`（原因見步驟 3 的權限警告）。
 
 ## 步驟 3 — 安全安裝到家目錄（做前說一句「我先幫你把骨架裝好」）
 
 ⚠️ **先讀這段：寫進 `{{HOME}}` 可能被權限機制擋下，而且可能是「無聲」的。**
-Claude Code 把 `.claude/` 列為**受保護路徑**，各模式處置不同：`Manual` / `Accept Edits` 會**跳出來問**；**`Auto` 模式會交給安全分類器審核，可能直接擋掉**（你只會收到 `Blocked by classifier` 之類的訊息）。而 Pro/Max/Team 的**預設起始模式就是 `Auto`**——所以這件事很可能發生。
+Claude Code 把 `.claude/` 列為**受保護路徑**，各模式處置不同：`Manual` / `Accept edits` 會**跳出來問**；**`Auto` 模式會交給安全分類器審核，可能直接擋掉**（你只會收到 `Blocked by classifier` 之類的訊息）。而使用者的對話很可能就是從 `Auto` 開始的，所以這件事很可能發生。
 
-- **看到詢問視窗** → 請使用者按允許。**若選項中有「Yes, and allow Claude to edit its own settings for this session」，請他選這個**，之後同一個對話就不會一直問。
+- **看到詢問視窗** → 請使用者按允許。**若選項中有「Yes, and allow Claude to edit files in its ~/.claude folder for this session」，請他選這個**，之後同一個對話就不會一直問。
 - **寫入被擋下 / 被拒絕** → **絕對不要自己想辦法繞過**（不要換寫入位置、不要改用別的工具硬闖、不要跳過某個檔案然後假裝裝好了）。**停下來**，跟使用者說：
-  「我需要你調一個權限才能繼續：看畫面**左下角**的權限按鈕（或按 `Shift+Tab` 切換），從 **Auto** 切到 **Accept Edits**，切好跟我說一聲，我再繼續。」
+  「我需要你調一個權限才能繼續：看**輸入框下面**的權限模式選單（找不到就按輸入框的 **+**），從 **Auto** 切到 **Accept edits**，切好跟我說一聲，我再繼續。」
   切好之後**從本步驟第 1 點重跑**，不要從中途接。
-- （Codex：`~/.codex/` 沒有這條保護規則；若寫入被沙盒擋，同樣停下來請使用者用 `/permissions` 放寬，不要繞。）
+- （Codex：工作資料夾底下的 `.codex/` 在預設沙盒裡是**唯讀**，所以從家目錄開對話時寫 `~/.codex/` 會需要使用者核准。請他按允許；沒跳出詢問就被擋，停下來請他用 `/permissions` 放寬，不要繞。）
 
 1. 建目錄：`{{HOME}}`、`{{HOME}}agent-memory/`、`{{HOME}}skills/`。
 2. **`{{HOME}}{{L0}}` 不存在** → 直接把替換後的 `payload/L0.md` 寫成 `{{HOME}}{{L0}}`。
