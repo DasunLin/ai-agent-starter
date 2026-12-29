@@ -12,7 +12,7 @@
 
 | 你有 | 下載 | 進去點哪裡 |
 |---|---|---|
-| **Claude**（Pro/Max） | <https://claude.ai> 桌面 App | **Code** 分頁 → New session |
+| **Claude**（Pro/Max） | <https://claude.com/download> | **Code** 分頁 → New session |
 | **ChatGPT**（Plus/Pro） | <https://chatgpt.com/download> 桌面 App | **Codex** 分頁 → 新對話 |
 
 > 🪟 **Windows ＋ Claude 的人：先把 Claude 桌面 App 更新到最新版。**
@@ -25,7 +25,7 @@
 
 **① 安裝**
 1. 依上表裝好 App 並登入。
-2. 開新對話。
+2. 開新對話。要在**自己的電腦上**跑：如果可以選 Local 或 Cloud，選 **Local**。
    - 它可能會跳出 **Open folder（選擇資料夾）**，預設就是你的家目錄 `~/`——**直接用預設、按確認即可**（我們的設定裝在使用者層，開哪個資料夾都不影響）。
    - 接著可能有**一連串確認/同意**畫面，照著按下一步。
 3. **先切權限模式（Claude 必做，這步省下來會很痛）**：看**輸入框下面那一排**的權限模式選單（找不到就按輸入框的 **+**，裡面有 Permission mode），如果是 **Auto**，切到 **Accept edits**。
@@ -35,7 +35,7 @@
 
 > 請用 curl 取得 `https://raw.githubusercontent.com/DasunLin/ai-agent-starter/main/SETUP.md` 的原始內容（不要用會摘要的方式），然後完全照著它幫我設定。我是新手，請一步步帶我。
 
-> 安裝過程它會**跳出「要不要允許執行/寫入」**——正常的（它正準備幫你建檔案），按 **Allow / 允許 / Yes**。若選項裡出現 **「Yes, and allow Claude to edit files in its ~/.claude folder for this session」**，**選那個**，後面就不會一直問你。
+> 安裝過程它會**跳出「要不要允許執行/寫入」**——正常的（它正準備幫你建檔案），按 **Allow / 允許 / Yes**；看不懂它要做什麼，先問它再按。若選項裡出現 **「Yes, and allow Claude to edit files in its ~/.claude folder for this session」**，**選那個**，後面就不會一直問你。
 
 > 🍎 **Mac 專屬**：安裝**過程中**若跳出要你安裝「命令列開發者工具 / Xcode」的視窗——**按「不現在」，這個不用裝**。跟它說一句「不要用 git，改用 curl」就會繼續。
 > （🪟 Windows 的「Git is required」是**不一樣的東西**、發生在更早的選資料夾階段，處理方式見上方。）
@@ -59,9 +59,9 @@
 
 它會帶你走六步，不用懂程式：
 1. **問清楚**：現在怎麼做、做好長什麼樣，複述到你說「對」。
-2. **找現成的**：有現成的就不自己做。
+2. **找現成的**：有合用的就建議你直接用，由你選。
 3. **做最小的一條**：先讓一份例子從頭走到尾，只用副本，不動你的原檔。
-4. **審查**：找一個沒參與製作的 AI 拿你的需求核對成品。
+4. **審查**：找一個沒參與製作的 AI 拿你的需求核對它做出來的東西。
 5. **你自己用一次**：拿另一份真的資料跑過，你說可以才算完成。
 6. **記下來**：做過的決定、下次怎麼叫它。
 
